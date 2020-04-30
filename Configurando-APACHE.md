@@ -1,3 +1,5 @@
+[TOC]
+
 # DevTools Essentials
 
 A ferramenta usada para esse tutorial será o **[XAMPP](https://www.apachefriends.org/pt_br/index.html)**
@@ -14,7 +16,7 @@ Faça o download do instalador [aqui](https://sourceforge.net/projects/xampp/fil
 
  Opte sempre pelo arquivo **xampp-osx-X.X.X-X-installer.dmg** (instalador) pois o **xampp-osx-X.X.X-X-vm.dmg** requer que exista um servidor já instalado caso contrário pode haver um erro desse tipo ao tentar inicial o servidor:
 
-![xampp vm error](https://i.stack.imgur.com/BCJfP.png)
+![xampp vm error](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/xampp-vm-error.png)
 
 
 
@@ -184,3 +186,61 @@ Dê um restart nos serviços do xampp!
 
 
 ## Configurando XDEBUG
+
+Para instalar o xdebug siga o processo de instalação abaixo.
+
+Primeiro deveremos inicializar o servidor apache no xampp, em seguida no seu navegador entrar pelo link http://localhost.com  e localizaremos a aba do PHPInfo, é nessa aba que se encontra todas infomações sobre o PHP instalado na sua máquina.
+
+![localhost](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/localhost.PNG)
+
+Isso será mostrado:
+
+![phpinfo](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/phpinfo.PNG)
+
+O próximo passo será copiar todo o conteúdo da página acima, para isso basta pressionar **CTRL**+**A** e  em seguida **CTRL**+**V**, esse conteúdo será usado para saber a extensão correta do **xdebug**, iremos agora entrar nesse link https://xdebug.org/wizard, cole todo conteúdo copiado dentro da caixa de texto, em seguida clique em **Analyse my phpinfo() Output**
+
+![xdebug-wizard](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/xdebug-wizard.PNG)
+
+ Você será redirecionado para uma nova página, será dado instruções de como proceder com a intalação.
+
+![](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/xdebug-output.PNG)
+
+### Intruções no Windows
+
+- Faça download do arquivo indicado
+
+- Mova o arquivo baixado para a pasta C:\xampp\php\ext
+
+- Abra o arquivo **php.ini** na pasta C:\xampp\php\php.ini e no final do arquivo coloque  o que foi indicado no final do arquivo, no meu caso isso, porém dependendo da sua versão do PHP ou da própria versão do xdebug irá aparecer um nome de arquivo diferente, mas só fazer o mesmo processo de colar no final do arquivo **php.ini**.
+
+  ```ini
+  zend_extension = C:\xampp\php\ext\php_xdebug-2.9.5-7.4-vc15-x86_64.dll
+  ```
+
+  Não se esqueça de salvar o arquivo e reinicial o servidor apache no xampp!
+
+  
+
+### Instruções no Mac
+
+
+
+Para ver o funcionamento do xdebug, vá na pasta **C:\xampp\htdocs** no seu windows e crie um arquivo chamado **teste.php**
+
+dentro do arquivo coloque o seguinte comando:
+
+```php
+<?php
+
+$array = [1, 2, 3, '4', '5'];
+var_dump($array);
+```
+
+Salve, vá no seu navegador e entre no link http://localhost/teste.php, e o seu var_dump aparecerá com um estilo diferente.
+
+var_dump antigo e agora com estilo(xdebug).
+
+![](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/php-vardump.PNG)![](https://raw.githubusercontent.com/luuolli/cursos/master/devtools-image/php-vardump-xdebug.PNG)
+
+
+### Linux
