@@ -179,7 +179,7 @@ LoadModule rewrite_module modules/mod_rewrite.so
 
 Salve o arquivo e feche!
 
-Dê um restar nos serviços do xampp!
+Dê um restart nos serviços do xampp!
 
 
 
