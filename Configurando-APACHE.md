@@ -1,5 +1,3 @@
-[TOC]
-
 # DevTools Essentials
 
 A ferramenta usada para esse tutorial será o **[XAMPP](https://www.apachefriends.org/pt_br/index.html)**
